@@ -9,7 +9,7 @@ If no credentials have been cached that allow access, use the method below.
 1. Run the command below. It lists the repository's refs without cloning, and triggers the Git Credential Manager when git has no credentials yet.
 
    ```text
-   git ls-remote https://dev.azure.com/__Organisation__/__ProjectNameUrlEscaped__/_git/__RepoNameUrlEscaped__
+   git ls-remote https://dev.azure.com/arnopeters/__ProjectNameUrlEscaped__/_git/agentmarketplace_Test
    ```
 
 2. Sign in when the credential manager asks for it.

@@ -13,16 +13,16 @@ How to install, update and use this plugin in GitHub Copilot CLI. The Claude Cod
 Add the marketplace:
 
 ```text
-copilot plugin marketplace add https://dev.azure.com/__Organisation__/__ProjectNameUrlEscaped__/_git/__RepoNameUrlEscaped__
+copilot plugin marketplace add https://dev.azure.com/arnopeters/__ProjectNameUrlEscaped__/_git/agentmarketplace_Test
 ```
 
 Then install the plugin:
 
 ```text
-copilot plugin install __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name@__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
+copilot plugin install arnopeters-__ProjectNameSlug__-todo-marketplace-name@arnopeters-__ProjectNameSlug__-todo-marketplace-name
 ```
 
-- Installed skills run as `/<plugin>:<skill>` (for example `/__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name:<name>`), or just `/<plugin>` when the skill has the plugin's name.
+- Installed skills run as `/<plugin>:<skill>` (for example `/arnopeters-__ProjectNameSlug__-todo-marketplace-name:<name>`), or just `/<plugin>` when the skill has the plugin's name.
 - `/skills list` shows them.
 - `/plugin install` inside a session loads the skills right away; a plugin installed with `copilot plugin` in a shell loads in sessions you start after that.
 
@@ -31,25 +31,25 @@ copilot plugin install __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace
 Only the plugin:
 
 ```text
-copilot plugin uninstall __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name@__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
+copilot plugin uninstall arnopeters-__ProjectNameSlug__-todo-marketplace-name@arnopeters-__ProjectNameSlug__-todo-marketplace-name
 ```
 
 Also, to remove the marketplace once the plugin is uninstalled:
 
 ```text
-copilot plugin marketplace remove __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
+copilot plugin marketplace remove arnopeters-__ProjectNameSlug__-todo-marketplace-name
 ```
 
 - Uninstalling removes the plugin and its skills; removing the marketplace is optional.
 - If the plugin is still installed, `marketplace remove` needs `--force`, which also uninstalls its plugins.
 
-1. If you enabled autoupdate, also remove the `__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name` entries from `~/.copilot/settings.json`.
+1. If you enabled autoupdate, also remove the `arnopeters-__ProjectNameSlug__-todo-marketplace-name` entries from `~/.copilot/settings.json`.
 
 ## Update
 
 ```text
-copilot plugin marketplace update __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
-copilot plugin update __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name@__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
+copilot plugin marketplace update arnopeters-__ProjectNameSlug__-todo-marketplace-name
+copilot plugin update arnopeters-__ProjectNameSlug__-todo-marketplace-name@arnopeters-__ProjectNameSlug__-todo-marketplace-name
 ```
 
 - The first command refreshes the marketplace catalog; the second updates the installed plugin.
@@ -68,16 +68,16 @@ Updating the plugin automatically.
 ```json
 {
   "extraKnownMarketplaces": {
-    "__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name": {
+    "arnopeters-__ProjectNameSlug__-todo-marketplace-name": {
       "source": {
         "source": "git",
-        "url": "https://dev.azure.com/__Organisation__/__ProjectNameUrlEscaped__/_git/__RepoNameUrlEscaped__"
+        "url": "https://dev.azure.com/arnopeters/__ProjectNameUrlEscaped__/_git/agentmarketplace_Test"
       },
       "autoUpdate": true
     }
   },
   "enabledPlugins": {
-    "__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name@__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name": true
+    "arnopeters-__ProjectNameSlug__-todo-marketplace-name@arnopeters-__ProjectNameSlug__-todo-marketplace-name": true
   }
 }
 ```
@@ -106,14 +106,14 @@ Updating the plugin automatically.
 - The plugin does not ship it, because it points to one specific organisation.
 - It needs Node.js, see [Prerequisites](../Usage.md#prerequisites).
 - The first start asks you to sign in with your Microsoft account.
-- Add it for yourself: replace `__Organisation__` with the name of your Azure DevOps organisation and run:
+- Add it for yourself: replace `arnopeters` with the name of your Azure DevOps organisation and run:
 
   ```text
-  copilot mcp add azure-devops -- npx -y @azure-devops/mcp __Organisation__
+  copilot mcp add azure-devops -- npx -y @azure-devops/mcp arnopeters
   ```
 
 - The local server has no read-only option. For read-only access, use the [remote Azure DevOps MCP server](https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server#read-only-tools) instead, with the `X-MCP-Readonly` header. This needs no Node.js:
 
   ```text
-  copilot mcp add --transport http --header "X-MCP-Readonly: true" azure-devops-readonly https://mcp.dev.azure.com/__Organisation__
+  copilot mcp add --transport http --header "X-MCP-Readonly: true" azure-devops-readonly https://mcp.dev.azure.com/arnopeters
   ```

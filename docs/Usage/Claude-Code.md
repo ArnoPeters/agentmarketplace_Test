@@ -14,29 +14,29 @@ How to install, update and use this plugin in Claude Code. The Copilot equivalen
 Add the marketplace:
 
 ```text
-/plugin marketplace add https://dev.azure.com/__Organisation__/__ProjectNameUrlEscaped__/_git/__RepoNameUrlEscaped__
+/plugin marketplace add https://dev.azure.com/arnopeters/__ProjectNameUrlEscaped__/_git/agentmarketplace_Test
 ```
 
 Then install the plugin:
 
 ```text
-/plugin install __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name@__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
+/plugin install arnopeters-__ProjectNameSlug__-todo-marketplace-name@arnopeters-__ProjectNameSlug__-todo-marketplace-name
 ```
 
-- Skills appear as `/__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name:<skill-name>`.
+- Skills appear as `/arnopeters-__ProjectNameSlug__-todo-marketplace-name:<skill-name>`.
 
 ## Uninstall
 
 Only the plugin:
 
 ```text
-/plugin uninstall __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name@__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
+/plugin uninstall arnopeters-__ProjectNameSlug__-todo-marketplace-name@arnopeters-__ProjectNameSlug__-todo-marketplace-name
 ```
 
 Also, to remove the marketplace once the plugin is uninstalled:
 
 ```text
-/plugin marketplace remove __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
+/plugin marketplace remove arnopeters-__ProjectNameSlug__-todo-marketplace-name
 ```
 
 1. Restart the session afterwards.
@@ -44,8 +44,8 @@ Also, to remove the marketplace once the plugin is uninstalled:
 ## Update
 
 ```text
-/plugin marketplace update __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
-/plugin update __OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name@__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name
+/plugin marketplace update arnopeters-__ProjectNameSlug__-todo-marketplace-name
+/plugin update arnopeters-__ProjectNameSlug__-todo-marketplace-name@arnopeters-__ProjectNameSlug__-todo-marketplace-name
 ```
 
 - The first command refreshes the catalog, the second updates the installed plugin.
@@ -60,23 +60,23 @@ Updating the plugin automatically.
 - When it is on, Claude Code refreshes the marketplace at startup and updates installed plugins whose version changed. If a repo uses no fixed versions, that becomes any new commit.
 - It is a conscious trust decision: only enable it for marketplaces whose source and plugin contents you trust.
 - **Default:** off for marketplaces you add yourself, as this one. Flags are stored in `~/.claude/plugins/known_marketplaces.json`; a marketplace with no `autoUpdate` entry uses the default.
-- **Toggle it for yourself:** `/plugin`, then Marketplaces, select `__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name`, toggle auto-update.
+- **Toggle it for yourself:** `/plugin`, then Marketplaces, select `arnopeters-__ProjectNameSlug__-todo-marketplace-name`, toggle auto-update.
 - **Set it via settings:** merge the entries below into `.claude/settings.json` within a repo that explicitly requests this plugin (shared with the team) or add it globally to your personal `~/.claude/settings.json` (user). Do not replace existing settings blindly.
 
 ```json
 {
   "extraKnownMarketplaces": {
-    "__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name": {
+    "arnopeters-__ProjectNameSlug__-todo-marketplace-name": {
       "source": {
         "source": "git",
-        "url": "https://dev.azure.com/__Organisation__/__ProjectNameUrlEscaped__/_git/__RepoNameUrlEscaped__",
+        "url": "https://dev.azure.com/arnopeters/__ProjectNameUrlEscaped__/_git/agentmarketplace_Test",
         "ref": "main"
       },
       "autoUpdate": true
     }
   },
   "enabledPlugins": {
-    "__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name@__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name": true
+    "arnopeters-__ProjectNameSlug__-todo-marketplace-name@arnopeters-__ProjectNameSlug__-todo-marketplace-name": true
   }
 }
 ```
@@ -105,14 +105,14 @@ Updating the plugin automatically.
 - The plugin does not ship it, because it points to one specific organisation.
 - It needs Node.js, see [Prerequisites](../Usage.md#prerequisites).
 - The first start asks you to sign in with your Microsoft account.
-- Add it for yourself: replace `__Organisation__` with the name of your Azure DevOps organisation and run:
+- Add it for yourself: replace `arnopeters` with the name of your Azure DevOps organisation and run:
 
   ```text
-  claude mcp add azure-devops -- npx -y @azure-devops/mcp __Organisation__
+  claude mcp add azure-devops -- npx -y @azure-devops/mcp arnopeters
   ```
 
 - The local server has no read-only option. For read-only access, use the [remote Azure DevOps MCP server](https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server#read-only-tools) instead, with the `X-MCP-Readonly` header. This needs no Node.js:
 
   ```text
-  claude mcp add --transport http --header "X-MCP-Readonly: true" azure-devops-readonly https://mcp.dev.azure.com/__Organisation__
+  claude mcp add --transport http --header "X-MCP-Readonly: true" azure-devops-readonly https://mcp.dev.azure.com/arnopeters
   ```
