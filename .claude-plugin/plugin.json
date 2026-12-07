@@ -1,0 +1,6 @@
+{
+  "name": "__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name",
+  "description": "Skills from .agents/skills",
+  "author": { "name": "__ProjectName__" },
+  "skills": "./.agents/skills"
+}

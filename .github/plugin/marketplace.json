@@ -1,0 +1,12 @@
+{
+  "name": "__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name",
+  "owner": { "name": "__ProjectName__" },
+  "metadata": { "description": "Agent skills of the team project, authored once in .agents/skills" },
+  "plugins": [
+    {
+      "name": "__OrganisationSlug__-__ProjectNameSlug__-todo-marketplace-name",
+      "source": ".",
+      "description": "Skills from .agents/skills"
+    }
+  ]
+}
